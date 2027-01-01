@@ -171,6 +171,8 @@ let
         ${lib.getExe jujutsu} new
     '';
 
+    gh-pr = withPR ''"''${1?Command}" "''${TIP}" "$@[2,-1]"'';
+
     gh-pr-merge = withPR ''
       merge -m "''${TIP}" \
         && ${lib.getExe jujutsu} bookmark delete "''${TIP}" \
